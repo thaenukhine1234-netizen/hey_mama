@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ဟေး…မမ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container" id="app">
+
+    <!-- ===== SVG ICON SPRITE ===== -->
+    <svg style="display:none">
+      <defs>
+        <!-- Menstrual / drop -->
+        <symbol id="icon-cycle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C12 2 6 8 6 13C6 16.3 8.7 19 12 19C15.3 19 18 16.3 18 13C18 8 12 2 12 2Z"/>
+          <path d="M12 19V22" stroke-width="1.5"/>
+        </symbol>
+        <!-- Shield (contraception) -->
+        <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L20 5V11C20 16.5 12 22 12 22C12 22 4 16.5 4 11V5L12 2Z"/>
+          <path d="M9 12L11 14L15 10" stroke-width="2"/>
+        </symbol>
+        <!-- Baby (pregnancy) -->
+        <symbol id="icon-baby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="10" r="7"/>
+          <circle cx="9" cy="9" r="1.2" fill="currentColor"/>
+          <circle cx="15" cy="9" r="1.2" fill="currentColor"/>
+          <path d="M10 13C10.5 13.5 11.5 14 12 14C12.5 14 13.5 13.5 14 13"/>
+          <path d="M8 17C8 19 10 21 12 21C14 21 16 19 16 17"/>
+        </symbol>
+        <!-- Quiz / lightbulb -->
+        <symbol id="icon-quiz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M9.5 9C9.5 7.6 10.6 6.5 12 6.5C13.4 6.5 14.5 7.6 14.5 9C14.5 10 13.8 10.7 13 11.2C12.2 11.7 12 12.5 12 13.5"/>
+          <circle cx="12" cy="16" r="0.8" fill="currentColor"/>
+        </symbol>
+        <!-- Dashboard / chart -->
+        <symbol id="icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M7 16V12" stroke-width="2"/>
+          <path d="M12 16V8" stroke-width="2"/>
+          <path d="M17 16V10" stroke-width="2"/>
+        </symbol>
+        <!-- Back arrow -->
+        <symbol id="icon-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"/>
+          <path d="M12 19L5 12L12 5"/>
+        </symbol>
+        <!-- Check -->
+        <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 13L9 17L19 7"/>
+        </symbol>
+        <!-- Next arrow -->
+        <symbol id="icon-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12H19"/>
+          <path d="M12 5L19 12L12 19"/>
+        </symbol>
+        <!-- Alert -->
+        <symbol id="icon-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 8V12" stroke-width="2.5"/>
+          <circle cx="12" cy="16" r="0.8" fill="currentColor"/>
+        </symbol>
+        <!-- Info -->
+        <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 11V16"/>
+          <circle cx="12" cy="8" r="0.8" fill="currentColor"/>
+        </symbol>
+        <!-- Heart -->
+        <symbol id="icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.8 4.6C19.5 3.2 17.3 3 15.8 4.2L12 7.5L8.2 4.2C6.7 3 4.5 3.2 3.2 4.6C1.8 6 1.6 8.3 2.8 9.8L12 20L21.2 9.8C22.4 8.3 22.2 6 20.8 4.6Z"/>
+        </symbol>
+        <!-- Calendar -->
+        <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <path d="M16 2V6"/>
+          <path d="M8 2V6"/>
+          <path d="M3 10H21"/>
+        </symbol>
+        <!-- Download/export -->
+        <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 16V4"/>
+          <path d="M8 12L12 16L16 12"/>
+          <path d="M4 18V20H20V18"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ===== LAYER 0: HOME ===== -->
+    <section id="layer-home">
+      <div class="home-header">
+        <svg viewBox="0 0 200 200" fill="none">
+          <defs>
+            <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8B6EB6" />
+              <stop offset="100%" stop-color="#58388C" />
+            </linearGradient>
+            <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D8C0E0" />
+              <stop offset="100%" stop-color="#D0B0D8" />
+            </linearGradient>
+            <linearGradient id="wg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F1B481" />
+              <stop offset="100%" stop-color="#E89E6A" />
+            </linearGradient>
+            <radialGradient id="gl" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#D8C0E0" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#D0B0D8" stop-opacity="0" />
+            </radialGradient>
+            <filter id="sg">
+              <feGaussianBlur stdDeviation="2" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <circle cx="100" cy="95" r="80" fill="url(#gl)" />
+          <g transform="translate(85, 85)">
+            <path d="M-10 -45 C-15 -40 -25 -25 -22 -10 C-20 0 -15 8 -8 12" stroke="url(#pg)" stroke-width="4" stroke-linecap="round" fill="none" />
+            <path d="M-10 -45 C-5 -50 5 -50 10 -45 C15 -40 18 -30 18 -20" stroke="url(#pg)" stroke-width="4" stroke-linecap="round" fill="none" />
+            <path d="M-8 12 C-2 15 5 12 8 8 C12 4 14 -2 14 -8 C14 -12 12 -18 8 -22 C5 -26 2 -28 -2 -28 C-6 -28 -8 -25 -10 -20" stroke="url(#pg)" stroke-width="3.5" stroke-linecap="round" fill="none" />
+            <line x1="8" y1="8" x2="8" y2="18" stroke="url(#pg)" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M-15 18 C-5 22 8 22 18 18" stroke="url(#pg)" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          </g>
+          <g transform="translate(140, 112)">
+            <rect x="-10" y="-14" width="20" height="28" rx="3" stroke="url(#cg)" stroke-width="2.5" fill="none" />
+            <rect x="-7" y="-9" width="14" height="18" rx="1.5" fill="url(#cg)" opacity="0.12" />
+            <line x1="-7" y1="-2" x2="7" y2="-2" stroke="url(#cg)" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="-7" y1="2" x2="5" y2="2" stroke="url(#cg)" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="-7" y1="6" x2="3" y2="6" stroke="url(#cg)" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="0" cy="-11" r="1.2" fill="url(#cg)" />
+          </g>
+          <path d="M93 98 C110 95 120 100 130 105" stroke="url(#wg)" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round" fill="none" />
+          <path d="M95 88 C105 82 115 85 125 90" stroke="url(#wg)" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round" fill="none" />
+          <g filter="url(#sg)">
+            <path d="M90 70 C100 55 115 50 130 55" stroke="url(#cg)" stroke-width="1.8" stroke-linecap="round" fill="none" />
+            <circle cx="130" cy="55" r="2.5" fill="url(#cg)" />
+            <path d="M85 65 C85 50 80 40 75 30" stroke="url(#cg)" stroke-width="1.8" stroke-linecap="round" fill="none" />
+            <circle cx="75" cy="30" r="2.5" fill="url(#cg)" />
+            <path d="M100 80 C115 75 130 78 145 85" stroke="url(#cg)" stroke-width="1.5" stroke-linecap="round" fill="none" />
+            <circle cx="145" cy="85" r="2" fill="url(#cg)" />
+            <path d="M95 110 C105 120 120 125 135 130" stroke="url(#cg)" stroke-width="1.5" stroke-linecap="round" fill="none" />
+            <circle cx="135" cy="130" r="2" fill="url(#cg)" />
+          </g>
+          <circle cx="108" cy="63" r="1.8" fill="#D8C0E0" opacity="0.6" />
+          <circle cx="118" cy="73" r="1.5" fill="#D8C0E0" opacity="0.5" />
+          <circle cx="120" cy="95" r="1.8" fill="#D8C0E0" opacity="0.6" />
+          <circle cx="110" cy="118" r="1.5" fill="#D8C0E0" opacity="0.5" />
+          <g transform="translate(62, 38)">
+            <path d="M0 -8 C0 -4 4 0 8 0 C4 0 0 4 0 8 C0 4 -4 0 -8 0 C-4 0 0 -4 0 -8Z" fill="#D8C0E0" filter="url(#sg)" />
+          </g>
+        </svg>
+        <h1>ဟေး…မမ</h1>
+        <p class="subtitle"><span>မမက ညီမလေးတို့ရဲ့ ရာသီစက်ဝန်းနှင့် သားဆက်ခြားဆိုင်ရာ</span><span>စိုးရိမ်မှုတွေကို ယုံကြည်ရတဲ့ အစ်မတစ်ယောက်လို ကူညီပေးပါတယ်</span></p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card" onclick="showScreen('menstrual-input')">
+          <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><path d="M12 2C12 2 6 8 6 13C6 16.3 8.7 19 12 19C15.3 19 18 16.3 18 13C18 8 12 2 12 2Z"/><path d="M12 19V22" stroke-width="1.5"/></svg></div>
+          <div class="fc-label">ရာသီကျန်းမာရေး</div>
+          <div class="fc-desc">သင့်ရာသီစက်ဝန်းကို စစ်ဆေးအကြံပြုချက်ရယူပါ</div>
+        </div>
+        <div class="feature-card" onclick="showScreen('contra-input')">
+          <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><path d="M12 2L20 5V11C20 16.5 12 22 12 22C12 22 4 16.5 4 11V5L12 2Z"/><path d="M9 12L11 14L15 10" stroke-width="2"/></svg></div>
+          <div class="fc-label">သားဆက်ခြား</div>
+          <div class="fc-desc">သားဆက်ခြားနည်းများနှင့် သင့်လက္ခဏာများ</div>
+        </div>
+        <div class="feature-card" onclick="showScreen('preg-check')">
+          <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="10" r="7"/><circle cx="9" cy="9" r="1.2" fill="#8B6EB6"/><circle cx="15" cy="9" r="1.2" fill="#8B6EB6"/><path d="M10 13C10.5 13.5 11.5 14 12 14C12.5 14 13.5 13.5 14 13"/><path d="M8 17C8 19 10 21 12 21C14 21 16 19 16 17"/></svg></div>
+          <div class="fc-label">ကိုယ်ဝန်စစ်ဆေး</div>
+          <div class="fc-desc">WHO စံသတ်မှတ်ချက် ၆ ချက်ဖြင့် စစ်ဆေးပါ</div>
+        </div>
+        <div class="feature-card" onclick="startQuiz()">
+          <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9C9.5 7.6 10.6 6.5 12 6.5C13.4 6.5 14.5 7.6 14.5 9C14.5 10 13.8 10.7 13 11.2C12.2 11.7 12 12.5 12 13.5"/><circle cx="12" cy="16" r="0.8" fill="#8B6EB6"/></svg></div>
+          <div class="fc-label">ရာသီပဟေဠိ</div>
+          <div class="fc-desc">၁၀ မေးခွန်း ပဟေဠိဖြေဆိုပါ</div>
+        </div>
+        <div class="feature-card full" onclick="openDashboard()">
+          <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16V12" stroke-width="2"/><path d="M12 16V8" stroke-width="2"/><path d="M17 16V10" stroke-width="2"/></svg></div>
+          <div class="fc-text">
+            <div class="fc-label">📊 ဓမ္မတာမှတ်တမ်း</div>
+            <div class="fc-desc">သင့်ရာသီစက်ဝန်းကို ခြေရာခံပြီး ကိန်းဂဏန်းများကြည့်ပါ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LAYER 0b: PREGNANCY CHECKLIST ===== -->
+    <section id="layer-preg-check" class="hidden">
+      <div class="section-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="10" r="7"/><circle cx="9" cy="9" r="1.2" fill="#8B6EB6"/><circle cx="15" cy="9" r="1.2" fill="#8B6EB6"/><path d="M10 13C10.5 13.5 11.5 14 12 14C12.5 14 13.5 13.5 14 13"/><path d="M8 17C8 19 10 21 12 21C14 21 16 19 16 17"/></svg>
+        <h2>ကိုယ်ဝန်စစ်ဆေးခြင်း</h2>
+      </div>
+      <div class="preg-checklist">
+        <div class="preg-q" data-q="0">
+          <div class="preg-q-text">၁။ နောက်ဆုံးပုံမှန်ရာသီပြီးနောက် လိင်ဆက်ဆံမှု မရှိခဲ့ပါ</div>
+          <div class="preg-answers"><button class="btn-opt preg-yes" onclick="pregAnswer(0,true)">ဟုတ်သည်</button><button class="btn-opt preg-no" onclick="pregAnswer(0,false)">မဟုတ်ပါ</button></div>
+        </div>
+        <div class="preg-q" data-q="1">
+          <div class="preg-q-text">၂။ ယုံကြည်စိတ်ချရသော သားဆက်ခြားနည်းကို မှန်မှန်အသုံးပြုနေပါသည်</div>
+          <div class="preg-answers"><button class="btn-opt preg-yes" onclick="pregAnswer(1,true)">ဟုတ်သည်</button><button class="btn-opt preg-no" onclick="pregAnswer(1,false)">မဟုတ်ပါ</button></div>
+        </div>
+        <div class="preg-q" data-q="2">
+          <div class="preg-q-text">၃။ ရာသီစလာပြီး ၇ ရက်အတွင်းဖြစ်ပါသည်</div>
+          <div class="preg-answers"><button class="btn-opt preg-yes" onclick="pregAnswer(2,true)">ဟုတ်သည်</button><button class="btn-opt preg-no" onclick="pregAnswer(2,false)">မဟုတ်ပါ</button></div>
+        </div>
+        <div class="preg-q" data-q="3">
+          <div class="preg-q-text">၄။ ကလေးမွေးဖွားပြီး ၄ ပတ်အတွင်းဖြစ်ပါသည်</div>
+          <div class="preg-answers"><button class="btn-opt preg-yes" onclick="pregAnswer(3,true)">ဟုတ်သည်</button><button class="btn-opt preg-no" onclick="pregAnswer(3,false)">မဟုတ်ပါ</button></div>
+        </div>
+        <div class="preg-q" data-q="4">
+          <div class="preg-q-text">၅။ သားပျက်သားလျှောပြီးနောက် ၇ ရက်အတွင်းဖြစ်ပါသည်</div>
+          <div class="preg-answers"><button class="btn-opt preg-yes" onclick="pregAnswer(4,true)">ဟုတ်သည်</button><button class="btn-opt preg-no" onclick="pregAnswer(4,false)">မဟုတ်ပါ</button></div>
+        </div>
+        <div class="preg-q" data-q="5">
+          <div class="preg-q-text">၆။ ကလေးကိုနို့တိုက်လျက်ရှိပြီး ရာသီမလာသေးဘဲ ကလေးအသက် ၆ လအောက်ဖြစ်ပါသည်</div>
+          <div class="preg-answers"><button class="btn-opt preg-yes" onclick="pregAnswer(5,true)">ဟုတ်သည်</button><button class="btn-opt preg-no" onclick="pregAnswer(5,false)">မဟုတ်ပါ</button></div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="runPregCheck()" id="preg-check-btn" disabled>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 13L9 17L19 7"/></svg>
+        စစ်ဆေးရန်
+      </button>
+      <div id="preg-result" class="hidden"></div>
+      <button class="btn-outline" onclick="showScreen('home')"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>နောက်သို့</button>
+    </section>
+
+    <!-- ===== LAYER 1: MENSTRUAL HEALTH INPUT ===== -->
+    <section id="layer-menstrual-input" class="hidden">
+      <div class="section-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><path d="M12 2C12 2 6 8 6 13C6 16.3 8.7 19 12 19C15.3 19 18 16.3 18 13C18 8 12 2 12 2Z"/><path d="M12 19V22" stroke-width="1.5"/></svg>
+        <h2>ရာသီကျန်းမာရေး</h2>
+      </div>
+      <div class="form-group">
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2V6"/><path d="M8 2V6"/><path d="M3 10H21"/></svg>နောက်ဆုံး ရာသီလာသည့် ပထမရက်</label>
+        <input type="date" id="men-lmp" />
+      </div>
+      <div class="form-group">
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2L20 5V11C20 16.5 12 22 12 22C12 22 4 16.5 4 11V5L12 2Z"/><path d="M9 12L11 14L15 10" stroke-width="2"/></svg>သားဆက်ခြားနည်း သုံးစွဲနေပါသလား?</label>
+        <div class="btn-row">
+          <button class="btn-opt" data-target="men-cont-yes" onclick="toggleOpt(this)">သုံးသည်</button>
+          <button class="btn-opt" data-target="men-cont-no" onclick="toggleOpt(this)">မသုံးပါ</button>
+        </div>
+        <div id="men-cont-yes" class="hidden sub-group">
+          <select id="men-contraceptive">
+            <option value="">ရွေးချယ်ပါ...</option>
+            <option value="oral">ပါးစပ်သောက်ဆေး</option>
+            <option value="injectable">ထိုးဆေး</option>
+            <option value="implant">လက်မောင်းထည့်ပစ္စည်း</option>
+            <option value="iud_copper">ကြေးနီထည့်ပစ္စည်း</option>
+            <option value="iud_hormonal">ဟော်မုန်းထည့်ပစ္စည်း</option>
+            <option value="condom">ကွန်ဒုံး</option>
+            <option value="patch">အရေပြားကပ်ဆေး</option>
+            <option value="vaginal_ring">မိန်းမကိုယ်ထည့်ကွင်း</option>
+            <option value="emergency">အရေးပေါ်သားဆက်ခြားဆေး</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="showScreen('menstrual-details')">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12H19"/><path d="M12 5L19 12L12 19"/></svg>
+        ရှေ့ဆက်ရန်
+      </button>
+      <button class="btn-outline" onclick="showScreen('home')"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>နောက်သို့</button>
+    </section>
+
+    <!-- ===== LAYER 2: MENSTRUAL DETAILS ===== -->
+    <section id="layer-menstrual-details" class="hidden">
+      <div class="section-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><path d="M12 2C12 2 6 8 6 13C6 16.3 8.7 19 12 19C15.3 19 18 16.3 18 13C18 8 12 2 12 2Z"/><path d="M12 19V22" stroke-width="1.5"/></svg>
+        <h2>ရာသီအသေးစိတ်</h2>
+      </div>
+      <div class="form-group">
+        <label>ရာသီလာချိန်</label>
+        <div class="btn-row">
+          <button class="btn-opt" data-value="early" onclick="pickOpt(this,'men-timing')">စောသည်</button>
+          <button class="btn-opt" data-value="on_time" onclick="pickOpt(this,'men-timing')">မှန်သည်</button>
+          <button class="btn-opt" data-value="late" onclick="pickOpt(this,'men-timing')">နောက်ကျသည်</button>
+        </div>
+        <input type="hidden" id="men-timing" />
+      </div>
+      <div class="form-group">
+        <label>သွေးဆင်းပမာဏ</label>
+        <div class="btn-row">
+          <button class="btn-opt" data-value="light" onclick="pickOpt(this,'men-flow')">နည်းသည်</button>
+          <button class="btn-opt" data-value="medium" onclick="pickOpt(this,'men-flow')">ပုံမှန်</button>
+          <button class="btn-opt" data-value="heavy" onclick="pickOpt(this,'men-flow')">များသည်</button>
+        </div>
+        <input type="hidden" id="men-flow" />
+      </div>
+      <div class="form-group">
+        <label>ခံစားနေရသော လက္ခဏာများ</label>
+        <div class="symptom-grid">
+          <label class="chk-label"><input type="checkbox" class="men-symptom" value="back_pain" /> ခါးနာ</label>
+          <label class="chk-label"><input type="checkbox" class="men-symptom" value="abdominal_pain" /> ဗိုက်နာ</label>
+          <label class="chk-label"><input type="checkbox" class="men-symptom" value="breast_pain" /> ရင်သားနာ</label>
+          <label class="chk-label"><input type="checkbox" class="men-symptom" value="nausea" /> ပျို့/အန်</label>
+          <label class="chk-label"><input type="checkbox" class="men-symptom" value="headache" /> ခေါင်းကိုက်</label>
+          <label class="chk-label"><input type="checkbox" class="men-symptom" value="chills" /> ချမ်းတုန်</label>
+          <label class="chk-label"><input type="checkbox" class="men-symptom" value="fatigue" /> ပင်ပန်း</label>
+          <label class="chk-label"><input type="checkbox" class="men-symptom" value="pain_bowels" /> ဝမ်းသွားနာ</label>
+          <label class="chk-label"><input type="checkbox" class="men-symptom" value="pain_urine" /> ဆီးသွားနာ</label>
+          <label class="chk-label"><input type="checkbox" class="men-symptom" value="vaginal_dryness" /> မိန်းမကိုယ်ခြောက်</label>
+          <label class="chk-label"><input type="checkbox" class="men-symptom" value="vagina_itch" /> မိန်းမကိုယ်ယား</label>
+        </div>
+      </div>
+      <div class="pain-scale-wrap">
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2C12 2 6 8 6 13C6 16.3 8.7 19 12 19C15.3 19 18 16.3 18 13C18 8 12 2 12 2Z"/><path d="M12 19V22" stroke-width="1.5"/></svg>နာကျင်မှုအဆင့် (၀-၁၀)</label>
+        <div class="pain-scale">
+          <input type="range" id="men-pain" min="0" max="10" value="0" oninput="updatePain(this)" />
+          <div class="pain-labels">
+            <span>၀</span><span>၁</span><span>၂</span><span>၃</span><span>၄</span><span>၅</span><span>၆</span><span>၇</span><span>၈</span><span>၉</span><span>၁၀</span>
+          </div>
+          <div class="pain-value" id="men-pain-value">သက်သာ (၀)</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>စိတ်ခံစားချက် (တစ်ခုထက်ပိုရွေးနိုင်)</label>
+        <div class="mood-grid" id="men-mood-grid">
+          <button class="mood-btn" data-mood="depressed">😔<span>စိတ်ကျ</span></button>
+          <button class="mood-btn" data-mood="emotional">🥺<span>စိတ်ခံစားလွယ်</span></button>
+          <button class="mood-btn" data-mood="tired">😫<span>ပင်ပန်း</span></button>
+          <button class="mood-btn" data-mood="happy">😊<span>ပျော်</span></button>
+          <button class="mood-btn" data-mood="sad">😢<span>ဝမ်းနည်း</span></button>
+          <button class="mood-btn" data-mood="stressed">😰<span>စိတ်ဖိစီး</span></button>
+          <button class="mood-btn" data-mood="angry">😠<span>ဒေါသထွက်</span></button>
+          <button class="mood-btn" data-mood="overwhelmed">😩<span>လွှမ်းမိုး</span></button>
+          <button class="mood-btn" data-mood="excited">🤩<span>စိတ်လှုပ်ရှား</span></button>
+          <button class="mood-btn" data-mood="grumpy">😤<span>စိတ်ဆိုး</span></button>
+          <button class="mood-btn" data-mood="lonely">😞<span>အထီးကျန်</span></button>
+          <button class="mood-btn" data-mood="worried">😟<span>စိုးရိမ်</span></button>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="runMenstrualValidation()">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 13L9 17L19 7"/></svg>
+        စစ်ဆေးရန်
+      </button>
+      <button class="btn-outline" onclick="showScreen('menstrual-input')"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>နောက်သို့</button>
+    </section>
+
+    <!-- ===== LAYER 3: MENSTRUAL RESULTS ===== -->
+    <section id="layer-menstrual-results" class="hidden">
+      <div class="section-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8V12"/><circle cx="12" cy="16" r="0.8" fill="#8B6EB6"/></svg>
+        <h2>စစ်ဆေးမှုရလဒ်</h2>
+      </div>
+      <div id="men-result-output"></div>
+      <div id="men-rec-output"></div>
+      <button class="btn-primary" onclick="showFinal('menstrual')">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12H19"/><path d="M12 5L19 12L12 19"/></svg>
+        ရှေ့ဆက်ရန်
+      </button>
+      <button class="btn-outline" onclick="showScreen('menstrual-details')"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>နောက်သို့</button>
+    </section>
+
+    <!-- ===== LAYER 1B: CONTRACEPTION INPUT ===== -->
+    <section id="layer-contra-input" class="hidden">
+      <div class="section-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><path d="M12 2L20 5V11C20 16.5 12 22 12 22C12 22 4 16.5 4 11V5L12 2Z"/><path d="M9 12L11 14L15 10" stroke-width="2"/></svg>
+        <h2>သားဆက်ခြား</h2>
+      </div>
+      <div class="form-group">
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2V6"/><path d="M8 2V6"/><path d="M3 10H21"/></svg>နောက်ဆုံး ရာသီလာသည့် ပထမရက်</label>
+        <input type="date" id="con-lmp" />
+      </div>
+      <div class="form-group">
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2L20 5V11C20 16.5 12 22 12 22C12 22 4 16.5 4 11V5L12 2Z"/><path d="M9 12L11 14L15 10" stroke-width="2"/></svg>လက်ရှိ သားဆက်ခြားနည်း</label>
+        <select id="con-current-method">
+          <option value="none">မသုံးပါ</option>
+          <option value="oral">ပါးစပ်သောက်ဆေး</option>
+          <option value="injectable">ထိုးဆေး</option>
+          <option value="implant">လက်မောင်းထည့်ပစ္စည်း</option>
+          <option value="iud_copper">ကြေးနီထည့်ပစ္စည်း</option>
+          <option value="iud_hormonal">ဟော်မုန်းထည့်ပစ္စည်း</option>
+          <option value="condom">ကွန်ဒုံး</option>
+          <option value="patch">အရေပြားကပ်ဆေး</option>
+          <option value="vaginal_ring">မိန်းမကိုယ်ထည့်ကွင်း</option>
+          <option value="emergency">အရေးပေါ်သားဆက်ခြားဆေး</option>
+        </select>
+      </div>
+      <div class="contra-sub-btns">
+        <button class="btn-primary" onclick="showScreen('contra-methods')">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L20 5V11C20 16.5 12 22 12 22C12 22 4 16.5 4 11V5L12 2Z"/><path d="M9 12L11 14L15 10" stroke-width="2"/></svg>
+          သားဆက်ခြားနည်းများ
+        </button>
+        <button class="btn-primary btn-alt" onclick="showScreen('contra-symptoms')">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2C12 2 6 8 6 13C6 16.3 8.7 19 12 19C15.3 19 18 16.3 18 13C18 8 12 2 12 2Z"/><path d="M12 19V22" stroke-width="1.5"/></svg>
+          သင့်လက္ခဏာများ
+        </button>
+      </div>
+      <button class="btn-outline" onclick="showScreen('home')"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>နောက်သို့</button>
+    </section>
+
+    <!-- ===== LAYER 2B: CONTRACEPTION RESULTS ===== -->
+    <section id="layer-contra-results" class="hidden">
+      <div class="section-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8V12"/><circle cx="12" cy="16" r="0.8" fill="#8B6EB6"/></svg>
+        <h2>စစ်ဆေးမှုရလဒ်</h2>
+      </div>
+      <div id="con-result-output"></div>
+      <div id="con-rec-output"></div>
+      <button class="btn-primary" onclick="showFinal('contra')">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12H19"/><path d="M12 5L19 12L12 19"/></svg>
+        ရှေ့ဆက်ရန်
+      </button>
+      <button class="btn-outline" onclick="showScreen('contra-input')"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>နောက်သို့</button>
+    </section>
+
+    <!-- ===== LAYER 2B-ii: FP METHODS ===== -->
+    <section id="layer-contra-methods" class="hidden">
+      <div class="section-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><path d="M12 2L20 5V11C20 16.5 12 22 12 22C12 22 4 16.5 4 11V5L12 2Z"/></svg>
+        <h2>သားဆက်ခြားနည်းများ</h2>
+      </div>
+      <div id="fp-methods-grid" class="fp-grid"></div>
+      <div id="fp-faq" class="hidden"></div>
+      <button class="btn-outline" onclick="showScreen('contra-input')"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>နောက်သို့</button>
+    </section>
+
+    <!-- ===== LAYER 2B-iii: CONTRACEPTION SYMPTOMS ===== -->
+    <section id="layer-contra-symptoms" class="hidden">
+      <div class="section-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><path d="M12 2C12 2 6 8 6 13C6 16.3 8.7 19 12 19C15.3 19 18 16.3 18 13C18 8 12 2 12 2Z"/><path d="M12 19V22" stroke-width="1.5"/></svg>
+        <h2>သင့်လက္ခဏာများ</h2>
+      </div>
+      <div id="con-symptom-list"></div>
+      <div id="con-symptom-info" class="hidden"></div>
+      <div class="pain-scale-wrap">
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2C12 2 6 8 6 13C6 16.3 8.7 19 12 19C15.3 19 18 16.3 18 13C18 8 12 2 12 2Z"/><path d="M12 19V22" stroke-width="1.5"/></svg>နာကျင်မှုအဆင့် (၀-၁၀)</label>
+        <div class="pain-scale">
+          <input type="range" id="con-pain" min="0" max="10" value="0" oninput="updateContraPain(this)">
+          <div class="pain-labels">
+            <span>၀</span><span>၁</span><span>၂</span><span>၃</span><span>၄</span><span>၅</span><span>၆</span><span>၇</span><span>၈</span><span>၉</span><span>၁၀</span>
+          </div>
+          <span id="con-pain-value" class="pain-value" style="color:#22A06B;">မရှိ (0)</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>စိတ်ခံစားချက်</label>
+        <div class="mood-grid" id="con-mood-grid">
+          <button class="mood-btn" data-mood="depressed">😔<span>စိတ်ကျ</span></button>
+          <button class="mood-btn" data-mood="emotional">🥺<span>စိတ်ခံစားလွယ်</span></button>
+          <button class="mood-btn" data-mood="tired">😫<span>ပင်ပန်း</span></button>
+          <button class="mood-btn" data-mood="happy">😊<span>ပျော်</span></button>
+          <button class="mood-btn" data-mood="sad">😢<span>ဝမ်းနည်း</span></button>
+          <button class="mood-btn" data-mood="stressed">😰<span>စိတ်ဖိစီး</span></button>
+          <button class="mood-btn" data-mood="angry">😠<span>ဒေါသထွက်</span></button>
+          <button class="mood-btn" data-mood="overwhelmed">😩<span>လွှမ်းမိုး</span></button>
+          <button class="mood-btn" data-mood="excited">🤩<span>စိတ်လှုပ်ရှား</span></button>
+          <button class="mood-btn" data-mood="grumpy">😤<span>စိတ်ဆိုး</span></button>
+          <button class="mood-btn" data-mood="lonely">😞<span>အထီးကျန်</span></button>
+          <button class="mood-btn" data-mood="worried">😟<span>စိုးရိမ်</span></button>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="contraSymptomsDone()">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 13L9 17L19 7"/></svg>
+        ဆက်လက်
+      </button>
+      <button class="btn-outline" onclick="showScreen('contra-input')"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>နောက်သို့</button>
+    </section>
+
+    <!-- ===== LAYER QUIZ ===== -->
+    <section id="layer-quiz" class="hidden">
+      <div class="section-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9C9.5 7.6 10.6 6.5 12 6.5C13.4 6.5 14.5 7.6 14.5 9C14.5 10 13.8 10.7 13 11.2C12.2 11.7 12 12.5 12 13.5"/><circle cx="12" cy="16" r="0.8" fill="#8B6EB6"/></svg>
+        <h2>ရာသီကျန်းမာရေးပဟေဠိ</h2>
+      </div>
+      <div id="quiz-progress" style="text-align:center;font-size:0.8rem;color:var(--text-light);margin-bottom:0.8rem;"></div>
+      <div id="quiz-area">
+        <div id="quiz-question" style="font-size:0.95rem;font-weight:600;color:var(--primary-dark);margin-bottom:0.8rem;line-height:1.7;"></div>
+        <div id="quiz-options"></div>
+        <div id="quiz-feedback" class="hidden" style="margin-top:0.8rem;padding:0.7rem;border-radius:var(--radius-sm);line-height:1.7;font-size:0.85rem;"></div>
+        <div id="quiz-next-area" class="hidden" style="margin-top:0.6rem;"><button class="btn-primary" onclick="quizNext()"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12H19"/><path d="M12 5L19 12L12 19"/></svg>နောက်မေးခွန်း</button></div>
+      </div>
+      <div id="quiz-result" class="hidden">
+        <div id="quiz-score" style="text-align:center;font-size:1.8rem;font-weight:700;color:var(--primary-dark);margin:1.5rem 0 0.5rem;"></div>
+        <div id="quiz-msg" style="text-align:center;font-size:0.88rem;color:var(--text-light);margin-bottom:1.2rem;line-height:1.7;"></div>
+        <button class="btn-primary" onclick="restartQuiz()"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 4V10H7"/><path d="M23 20V14H17"/><path d="M20.5 14C19.5 8.5 15 4.5 9.5 4.5C5 4.5 1.2 7.5 0 12"/><path d="M3.5 10C4.5 15.5 9 19.5 14.5 19.5C19 19.5 22.8 16.5 24 12"/></svg>ပြန်ဖြေရန်</button>
+        <button class="btn-primary btn-alt" onclick="showScreen('home')">မူလစာမျက်နှာ</button>
+      </div>
+      <button class="btn-outline" onclick="showScreen('home')"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>နောက်သို့</button>
+    </section>
+
+    <!-- ===== LAYER DASHBOARD ===== -->
+    <section id="layer-dashboard" class="hidden">
+      <div class="section-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16V12" stroke-width="2"/><path d="M12 16V8" stroke-width="2"/><path d="M17 16V10" stroke-width="2"/></svg>
+        <h2>ဓမ္မတာမှတ်တမ်း</h2>
+      </div>
+      <div id="dash-status"></div>
+      <div id="dash-stats" class="dash-stats"></div>
+      <div id="dash-calendar" class="dash-calendar"></div>
+      <div id="dash-recent"></div>
+      <button class="btn-primary" onclick="openLogEntry()">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+        ယနေ့ထည့်ရန်
+      </button>
+      <button class="btn-primary btn-alt" onclick="renderHistory();showScreen('dashboard-history')">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2V6"/><path d="M8 2V6"/><path d="M3 10H21"/></svg>
+        မှတ်တမ်းအားလုံး
+      </button>
+      <button class="btn-primary btn-alt" onclick="exportTrackerData()">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4"/><path d="M8 12L12 16L16 12"/><path d="M4 18V20H20V18"/></svg>
+        Export
+      </button>
+      <button class="btn-outline" onclick="showScreen('home')"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>နောက်သို့</button>
+    </section>
+
+    <!-- ===== LAYER DASHBOARD LOG ===== -->
+    <section id="layer-dashboard-log" class="hidden">
+      <div class="section-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16V12" stroke-width="2"/><path d="M12 16V8" stroke-width="2"/><path d="M17 16V10" stroke-width="2"/></svg>
+        <h2>ဓမ္မတာမှတ်တမ်းထည့်ရန်</h2>
+      </div>
+      <div class="form-group">
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2V6"/><path d="M8 2V6"/><path d="M3 10H21"/></svg>နေ့စွဲ</label>
+        <input type="date" id="dash-log-date" />
+      </div>
+      <div class="form-group">
+        <label>ဓမ္မတာလာပါသလား?</label>
+        <div class="btn-row">
+          <button class="btn-opt" data-value="true" onclick="pickOpt(this,'dash-log-period')">လာသည်</button>
+          <button class="btn-opt" data-value="false" onclick="pickOpt(this,'dash-log-period')">မလာပါ</button>
+        </div>
+        <input type="hidden" id="dash-log-period" />
+      </div>
+      <div class="form-group">
+        <label>ခံစားနေရသော လက္ခဏာများ</label>
+        <div class="symptom-grid">
+          <label class="chk-label"><input type="checkbox" class="dash-symptom" value="back_pain" /> ခါးနာ</label>
+          <label class="chk-label"><input type="checkbox" class="dash-symptom" value="abdominal_pain" /> ဗိုက်နာ</label>
+          <label class="chk-label"><input type="checkbox" class="dash-symptom" value="breast_pain" /> ရင်သားနာ</label>
+          <label class="chk-label"><input type="checkbox" class="dash-symptom" value="nausea" /> ပျို့/အန်</label>
+          <label class="chk-label"><input type="checkbox" class="dash-symptom" value="headache" /> ခေါင်းကိုက်</label>
+          <label class="chk-label"><input type="checkbox" class="dash-symptom" value="chills" /> ချမ်းတုန်</label>
+          <label class="chk-label"><input type="checkbox" class="dash-symptom" value="fatigue" /> ပင်ပန်း</label>
+          <label class="chk-label"><input type="checkbox" class="dash-symptom" value="pain_bowels" /> ဝမ်းသွားနာ</label>
+          <label class="chk-label"><input type="checkbox" class="dash-symptom" value="pain_urine" /> ဆီးသွားနာ</label>
+          <label class="chk-label"><input type="checkbox" class="dash-symptom" value="vaginal_dryness" /> မိန်းမကိုယ်ခြောက်</label>
+          <label class="chk-label"><input type="checkbox" class="dash-symptom" value="vagina_itch" /> မိန်းမကိုယ်ယား</label>
+        </div>
+      </div>
+      <div class="pain-scale-wrap">
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2C12 2 6 8 6 13C6 16.3 8.7 19 12 19C15.3 19 18 16.3 18 13C18 8 12 2 12 2Z"/><path d="M12 19V22" stroke-width="1.5"/></svg>နာကျင်မှုအဆင့် (၀-၁၀)</label>
+        <div class="pain-scale">
+          <input type="range" id="dash-log-pain" min="0" max="10" value="0" oninput="updatePain(this,'dash-pain-value')" />
+          <div class="pain-labels">
+            <span>၀</span><span>၁</span><span>၂</span><span>၃</span><span>၄</span><span>၅</span><span>၆</span><span>၇</span><span>၈</span><span>၉</span><span>၁၀</span>
+          </div>
+          <div class="pain-value" id="dash-pain-value">သက်သာ (၀)</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>စိတ်ခံစားချက် (တစ်ခုထက်ပိုရွေးနိုင်)</label>
+        <div class="mood-grid" id="dash-mood-grid">
+          <button class="mood-btn" data-mood="depressed">😔<span>စိတ်ကျ</span></button>
+          <button class="mood-btn" data-mood="emotional">🥺<span>စိတ်ခံစားလွယ်</span></button>
+          <button class="mood-btn" data-mood="tired">😫<span>ပင်ပန်း</span></button>
+          <button class="mood-btn" data-mood="happy">😊<span>ပျော်</span></button>
+          <button class="mood-btn" data-mood="sad">😢<span>ဝမ်းနည်း</span></button>
+          <button class="mood-btn" data-mood="stressed">😰<span>စိတ်ဖိစီး</span></button>
+          <button class="mood-btn" data-mood="angry">😠<span>ဒေါသထွက်</span></button>
+          <button class="mood-btn" data-mood="overwhelmed">😩<span>လွှမ်းမိုး</span></button>
+          <button class="mood-btn" data-mood="excited">🤩<span>စိတ်လှုပ်ရှား</span></button>
+          <button class="mood-btn" data-mood="grumpy">😤<span>စိတ်ဆိုး</span></button>
+          <button class="mood-btn" data-mood="lonely">😞<span>အထီးကျန်</span></button>
+          <button class="mood-btn" data-mood="worried">😟<span>စိုးရိမ်</span></button>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="saveLogEntry()">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 13L9 17L19 7"/></svg>
+        သိမ်းရန်
+      </button>
+      <button class="btn-outline" onclick="openDashboard()"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>မလုပ်တော့ပါ</button>
+    </section>
+
+    <!-- ===== LAYER DASHBOARD HISTORY ===== -->
+    <section id="layer-dashboard-history" class="hidden">
+      <div class="section-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2V6"/><path d="M8 2V6"/><path d="M3 10H21"/></svg>
+        <h2>မှတ်တမ်းအားလုံး</h2>
+      </div>
+      <div id="dash-history-list"></div>
+      <button class="btn-outline" onclick="openDashboard()"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>နောက်သို့</button>
+    </section>
+
+    <!-- ===== FINAL LAYER: MYTHS & EXPORT ===== -->
+    <section id="layer-final" class="hidden">
+      <div class="section-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#8B6EB6" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8V12"/><circle cx="12" cy="16" r="0.8" fill="#8B6EB6"/></svg>
+        <h2>ဆက်စပ်အယူမှားများနှင့် အမှန်တရားများ</h2>
+      </div>
+      <div id="final-myths"></div>
+      <button id="final-export-btn" class="btn-primary btn-alt" onclick="exportRecord()">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4"/><path d="M8 12L12 16L16 12"/><path d="M4 18V20H20V18"/></svg>
+        Export Record
+      </button>
+      <button class="btn-outline" onclick="backToResults()"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>နောက်သို့</button>
+      <button class="btn-outline" onclick="showScreen('home')"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5"/><path d="M12 19L5 12L12 5"/></svg>မူလစာမျက်နှာ</button>
+    </section>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
